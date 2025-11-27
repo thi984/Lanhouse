@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS cliente (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL,
+  cpf TEXT NOT NULL UNIQUE,
+  telefone TEXT,
+  email TEXT
+);
+
+CREATE TABLE IF NOT EXISTS computador (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  numero INTEGER NOT NULL,
+  status TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessao (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id_cliente INTEGER NOT NULL,
+  id_computador INTEGER NOT NULL,
+  inicio TEXT NOT NULL,
+  fim TEXT,
+  FOREIGN KEY (id_cliente) REFERENCES cliente(id),
+  FOREIGN KEY (id_computador) REFERENCES computador(id)
+);
